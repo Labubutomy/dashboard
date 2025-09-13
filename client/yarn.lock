@@ -7,13 +7,6 @@
   resolved "https://registry.yarnpkg.com/@alloc/quick-lru/-/quick-lru-5.2.0.tgz#7bf68b20c0a350f936915fcae06f58e32007ce30"
   integrity sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==
 
-"@atomic-router/react@^0.6.0":
-  version "0.0.0-this-version-will-be-set-from-ci"
-  resolved "https://registry.yarnpkg.com/@atomic-router/react/-/react-0.0.0-this-version-will-be-set-from-ci.tgz#67b66a513a36abd0f2fcee152bb3ad98bd17c729"
-  integrity sha512-4nuebpEejJvLF9oz0bLPnU1lQJ/2lRTttcpTqNVGY/kwzc7AyBVYy0QjdXZwqYyIrprAV+HrMn1IQo0Qvb8duQ==
-  dependencies:
-    clsx "^1.1.1"
-
 "@babel/code-frame@^7.27.1":
   version "7.27.1"
   resolved "https://registry.yarnpkg.com/@babel/code-frame/-/code-frame-7.27.1.tgz#200f715e66d52a23b221a9435534a91cc13ad5be"
@@ -832,6 +825,13 @@ asynckit@^0.4.0:
   resolved "https://registry.yarnpkg.com/asynckit/-/asynckit-0.4.0.tgz#c79ed97f7f34cb8f2ba1bc9790bcc366474b4b79"
   integrity sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==
 
+atomic-router-react@^0.12.1:
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/atomic-router-react/-/atomic-router-react-0.12.1.tgz#1cd9b0ad72803235c7aea2e6fe94f33685074ffd"
+  integrity sha512-JmOeyw7kBq3rVHZK1B1ItS8cvnTxUTFGM9XeNBntoyD3o+sm33hsqJnvsEq3u1tMu7SNEefPyGkSQ0U3CZVM6w==
+  dependencies:
+    clsx "^2.1.1"
+
 atomic-router@^0.12.0:
   version "0.12.0"
   resolved "https://registry.yarnpkg.com/atomic-router/-/atomic-router-0.12.0.tgz#cca337344f0bf409a9985f55877eaf70f9b814eb"
@@ -954,10 +954,10 @@ chokidar@^3.6.0:
   optionalDependencies:
     fsevents "~2.3.2"
 
-clsx@^1.1.1:
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/clsx/-/clsx-1.2.1.tgz#0ddc4a20a549b59c93a4116bb26f5294ca17dc12"
-  integrity sha512-EcR6r5a8bj6pu3ycsa/E/cKVGuTgZJZdsyUYHOksG/UHIiKfjxzRxYJpyVBwYaQeOvghal9fcc4PidlgzugAQg==
+clsx@^2.1.1:
+  version "2.1.1"
+  resolved "https://registry.yarnpkg.com/clsx/-/clsx-2.1.1.tgz#eed397c9fd8bd882bfb18deab7102049a2f32999"
+  integrity sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==
 
 color-convert@^2.0.1:
   version "2.0.1"
