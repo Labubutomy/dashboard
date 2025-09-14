@@ -1,11 +1,14 @@
-import { router } from '../shared/config/router'
+import { router } from '../shared/router/router'
 import { Pages } from '../pages'
 import { RouterProvider } from 'atomic-router-react'
+import { SidebarLayout } from '../layouts/sidebar-layout'
 
 export const App = () => {
   return (
     <RouterProvider router={router}>
-      <Pages />
+      <SidebarLayout>
+        <Pages />
+      </SidebarLayout>
     </RouterProvider>
   )
 }

@@ -49,11 +49,23 @@ export const mappedRoutes = [
   },
   {
     route: routes.queries.history,
-    path: '/queries/history',
+    path: '/queries',
+  },
+  {
+    route: routes.analytics.list,
+    path: '/analytics',
   },
   {
     route: routes.analytics.view,
     path: '/analytics/:id',
+  },
+  {
+    route: routes.data.list,
+    path: '/data',
+  },
+  {
+    route: routes.data.view,
+    path: '/data/:id',
   },
 ]
 
