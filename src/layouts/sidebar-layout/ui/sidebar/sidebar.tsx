@@ -2,6 +2,7 @@ import { useUnit } from 'effector-react'
 import { routes } from '../../config/routes'
 import { $isSidebarOpen, toggleSidebar as toggleSidebarEvent } from '../../model/sidebar-model'
 import { SidebarItem } from './sidebar-item'
+import { ThemeSwitcher } from '@shared/ui/theme-switcher'
 import { ArrowLeftFromLine, ArrowRightFromLine } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 
@@ -19,13 +20,16 @@ export const Sidebar = () => {
 
   return (
     <aside className={sidebar({ type: isSidebarOpen ? 'open' : 'closed' })}>
-      <div className="p-4 border-b border-gray-200 flex justify-between">
+      <div className="p-4 border-b border-gray-200 flex justify-between items-center">
         {isSidebarOpen ? (
-          <h1 className="text-xl font-semibold text-sidebar-foreground">Dashboard</h1>
+          <h1 className="text-xl font-semibold text-sidebar-foreground">DevMatch</h1>
         ) : null}
-        <button onClick={toggleSidebar}>
-          {isSidebarOpen ? <ArrowLeftFromLine /> : <ArrowRightFromLine />}
-        </button>
+        <div className="flex items-center space-x-2">
+          <ThemeSwitcher />
+          <button onClick={toggleSidebar} type="button">
+            {isSidebarOpen ? <ArrowLeftFromLine /> : <ArrowRightFromLine />}
+          </button>
+        </div>
       </div>
 
       <ul className="space-y-2 p-3 mt-10">

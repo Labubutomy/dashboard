@@ -1,69 +1,196 @@
-# React + TypeScript + Vite
+# DevMatch AI - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend приложение для SaaS-платформы DevMatch AI, предназначенной для подбора исполнителей и контроля качества задач в разработке ПО.
 
-Currently, two official plugins are available:
+## 🚀 Особенности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **FSD Architecture** - Feature-Sliced Design для масштабируемой архитектуры
+- **React 19** - Современный React с новейшими возможностями
+- **Effector** - Управление состоянием с реактивным подходом
+- **Atomic Router** - Декларативная маршрутизация
+- **TypeScript** - Полная типизация для надежности
+- **Tailwind CSS** - Утилитарный CSS фреймворк
+- **Axios** - HTTP клиент для API взаимодействия
 
-## Expanding the ESLint configuration
+## 📁 Структура проекта
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── app/                    # Инициализация приложения
+├── pages/                  # Страницы приложения
+│   ├── auth/              # Аутентификация
+│   ├── customer-dashboard/ # Дашборд заказчика
+│   ├── task-details/      # Детали задачи
+│   ├── developer-dashboard/ # Дашборд исполнителя
+│   ├── user-profile/      # Профиль пользователя
+│   ├── admin-panel/       # Админ панель
+│   ├── billing/           # Биллинг и платежи
+│   └── notifications/     # Центр уведомлений
+├── shared/                # Общие ресурсы
+│   ├── api/              # API слой
+│   ├── ui/               # UI компоненты
+│   ├── lib/              # Утилиты
+│   └── styles/           # Глобальные стили
+├── entities/             # Бизнес-сущности
+├── features/             # Фичи приложения
+├── widgets/              # Виджеты
+└── layouts/              # Макеты страниц
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠 Установка и запуск
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Предварительные требования
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+
+- Yarn
+
+### Установка зависимостей
+
+```bash
+yarn install
 ```
+
+### Запуск в режиме разработки
+
+```bash
+yarn dev
+```
+
+Приложение будет доступно по адресу `http://localhost:5173`
+
+### Сборка для продакшена
+
+```bash
+yarn build
+```
+
+### Предварительный просмотр сборки
+
+```bash
+yarn preview
+```
+
+## 📱 Страницы приложения
+
+### 1. Аутентификация (`/auth`)
+
+- Переключение между входом и регистрацией
+- Валидация форм в реальном времени
+- Социальная аутентификация (Google, GitHub)
+- Индикатор силы пароля
+
+### 2. Дашборд заказчика (`/customer/dashboard`)
+
+- Статистика задач
+- Kanban доска с колонками статусов
+- Быстрые действия (создание задач, фильтрация)
+- Drag & drop функциональность
+
+### 3. Детали задачи (`/tasks/:id`)
+
+- Полная информация о задаче
+- Табы: Description, Solution, Validation, Feedback, History
+- Действия: редактирование, дублирование, удаление
+- SLA таймер и статус
+
+### 4. Дашборд исполнителя (`/developer/dashboard`)
+
+- Обзор навыков и соответствия
+- Лента доступных задач
+- Доска моих задач
+- Предварительная валидация
+
+### 5. Профиль пользователя (`/profile`)
+
+- Личная информация
+- Статистика и аналитика
+- Управление навыками
+- История рейтингов
+
+### 6. Админ панель (`/admin`)
+
+- Обзор системы
+- Дашборд производительности AI
+- Управление пулом разработчиков
+- Финансовые отчеты
+
+### 7. Биллинг (`/billing`)
+
+- Способы оплаты
+- История транзакций
+- Счета и квитанции
+- Мультивалютная поддержка
+
+### 8. Уведомления (`/notifications`)
+
+- Центр уведомлений
+- Настройки предпочтений
+- Тихие часы
+- Группировка по типам
+
+## 🎨 UI Компоненты
+
+### Базовые компоненты
+
+- `Button` - Кнопки с различными вариантами
+- `Input` - Поля ввода с валидацией
+- `Card` - Карточки для контента
+
+### Утилиты
+
+- `cn()` - Утилита для объединения классов CSS
+- Алиасы путей для удобного импорта
+
+## 🔌 API
+
+### Базовые настройки
+
+- Автоматическое добавление токенов авторизации
+- Обработка ошибок 401 (перенаправление на авторизацию)
+- Таймауты и базовые заголовки
+
+### Модули API
+
+- `authApi` - Аутентификация и профиль
+- `tasksApi` - Управление задачами
+- `notificationsApi` - Уведомления
+- `billingApi` - Биллинг и платежи
+
+## 🏗 Архитектура
+
+### Feature-Sliced Design
+
+Проект следует принципам FSD для обеспечения масштабируемости:
+
+- **Pages** - Страницы приложения
+- **Widgets** - Крупные блоки UI
+- **Features** - Бизнес-функции
+- **Entities** - Бизнес-сущности
+- **Shared** - Общие ресурсы
+
+### Effector для состояния
+
+- Stores для хранения данных
+- Events для действий
+- Effects для побочных эффектов
+- Samples для связывания логики
+
+### Atomic Router
+
+- Декларативная маршрутизация
+- Типизированные параметры
+- Программная навигация
+
+## 🎯 Планы развития
+
+- [ ] Полная реализация всех страниц
+- [ ] Интеграция с реальным API
+- [ ] Тестирование (Unit, Integration, E2E)
+- [ ] PWA функциональность
+- [ ] Темная тема
+- [ ] Интернационализация
+- [ ] Оптимизация производительности
+
+## 📄 Лицензия
+
+MIT License
