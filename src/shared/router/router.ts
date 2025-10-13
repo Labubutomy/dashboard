@@ -21,6 +21,10 @@ export const mappedRoutes = [
   },
   {
     route: routes.customerDashboard,
+    path: '/',
+  },
+  {
+    route: routes.customerDashboard,
     path: '/customer/dashboard',
   },
   {

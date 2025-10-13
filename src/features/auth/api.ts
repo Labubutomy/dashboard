@@ -1,10 +1,9 @@
-import { createEffect } from 'effector'
 import { api } from '@shared/api/base'
 
 export interface AuthRequest {
   email: string
   password: string
-  confirmPassword?: string
+  name?: string
 }
 
 export interface AuthResponse {
@@ -23,47 +22,17 @@ export interface User {
   name: string
   role: 'customer' | 'developer' | 'admin'
   avatar?: string
+  bio?: string
+  location?: string
+  website?: string
   createdAt: string
 }
 
-// Effects for auth operations
-export const loginFx = createEffect<Omit<AuthRequest, 'confirmPassword'>, AuthResponse>(
-  async (data) => {
-    const response = await api.post<AuthResponse>('/auth/login', data)
-    return response.data
-  }
-)
-
-export const registerFx = createEffect<AuthRequest, AuthResponse>(
-  async (data) => {
-    const response = await api.post<AuthResponse>('/auth/register', data)
-    return response.data
-  }
-)
-
-export const logoutFx = createEffect<void, void>(
-  async () => {
-    await api.post('/auth/logout')
-  }
-)
-
-export const refreshTokenFx = createEffect<void, { token: string }>(
-  async () => {
-    const response = await api.post<{ token: string }>('/auth/refresh')
-    return response.data
-  }
-)
-
-export const getProfileFx = createEffect<void, User>(
-  async () => {
-    const response = await api.get<User>('/auth/profile')
-    return response.data
-  }
-)
-
-export const updateProfileFx = createEffect<Partial<User>, User>(
-  async (data) => {
-    const response = await api.put<User>('/auth/profile', data)
-    return response.data
-  }
-)
+export const authApi = {
+  login: (data: AuthRequest) => api.post<AuthResponse>('/auth/login', data),
+  register: (data: AuthRequest) => api.post<AuthResponse>('/auth/register', data),
+  logout: () => api.post('/auth/logout'),
+  getProfile: () => api.get<User>('/auth/profile'),
+  updateProfile: (data: Partial<User>) => api.put<User>('/auth/profile', data),
+  socialAuth: (provider: 'google' | 'github') => api.get<AuthResponse>(`/auth/${provider}`),
+}

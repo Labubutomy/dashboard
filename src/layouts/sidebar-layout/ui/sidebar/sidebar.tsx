@@ -3,6 +3,7 @@ import { routes } from '../../config/routes'
 import { $isSidebarOpen, toggleSidebar as toggleSidebarEvent } from '../../model/sidebar-model'
 import { SidebarItem } from './sidebar-item'
 import { ThemeSwitcher } from '@shared/ui/theme-switcher'
+import { LanguageSwitcher } from '@shared/ui/language-switcher'
 import { ArrowLeftFromLine, ArrowRightFromLine } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 
@@ -24,12 +25,13 @@ export const Sidebar = () => {
         {isSidebarOpen ? (
           <h1 className="text-xl font-semibold text-sidebar-foreground">DevMatch</h1>
         ) : null}
-        <div className="flex items-center space-x-2">
-          <ThemeSwitcher />
-          <button onClick={toggleSidebar} type="button">
-            {isSidebarOpen ? <ArrowLeftFromLine /> : <ArrowRightFromLine />}
-          </button>
-        </div>
+            <div className="flex items-center space-x-2">
+              <LanguageSwitcher />
+              <ThemeSwitcher />
+              <button onClick={toggleSidebar} type="button">
+                {isSidebarOpen ? <ArrowLeftFromLine /> : <ArrowRightFromLine />}
+              </button>
+            </div>
       </div>
 
       <ul className="space-y-2 p-3 mt-10">
